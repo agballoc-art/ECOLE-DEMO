@@ -1,0 +1,6 @@
+{
+  "name": "DEMO SALON — Abomey-Calavi",
+  "description": "Site vitrine de démonstration pour un salon de coiffure et de beauté à Abomey-Calavi, Bénin (tresses, coiffure mariée, soins du visage, onglerie).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

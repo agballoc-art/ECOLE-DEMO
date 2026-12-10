@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEMO SALON — Coiffure &amp; Beauté Haut de Gamme à Abomey-Calavi, Bénin</title>
+  <meta name="description" content="Salon de coiffure et de beauté haut de gamme à Abomey-Calavi, Bénin : tresses, coiffure mariée, soins du visage, onglerie et visite 360°." />
+  <meta property="og:title" content="DEMO SALON — Luxe Africain Contemporain à Abomey-Calavi" />
+  <meta property="og:description" content="Tresses, coiffure mariée, soins du visage et onglerie à Abomey-Calavi, Bénin." />
+  <meta property="og:type" content="website" />
+
+  <!-- Polices Google Fonts : Playfair Display (titres) & Poppins (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js chargé en différé pour afficher le texte immédiatement sur connexion lente -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       VARIABLES CSS — PALETTE LUXE AFRICAIN CONTEMPORAIN
+       ========================================================================== */
+    :root {
+      --bg-noir: #090807;
+      --bg-surface: #12100e;
+      --bg-surface-2: #1a1612;
+      --or: #c9a24b;
+      --or-clair: #e3c47a;
+      --or-profond: #8c6a24;
+      --blanc-casse: #f7f2e9;
+      --texte-doux: #cec5b8;
+      --texte-discret: #918779;
+      --bordure-or: rgba(201, 162, 75, 0.28);
+      --bordure-subtile: rgba(247, 242, 233, 0.08);
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5b;
+      --rayon: 14px;
+      --rayon-grand: 20px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-titres: 'Playfair Display', Georgia, serif;
+      --font-texte: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-noir);
+      color: var(--blanc-casse);
+      font-family: var(--font-texte);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-noir);
+      color: var(--blanc-casse);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--or);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       7. CURSEUR PERSONNALISÉ DORÉ (ORDINATEUR UNIQUEMENT)
+       ========================================================================== */
+    .custom-cursor-dot,
+    .custom-cursor-ring {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor input,
+      body.has-custom-cursor select {
+        cursor: none;
+      }
+
+      .custom-cursor-dot {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--or-clair);
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate3d(-100px, -100px, 0);
+        transition: opacity 150ms ease;
+      }
+
+      .custom-cursor-ring {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(201, 162, 75, 0.72);
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate3d(-100px, -100px, 0);
+        transition: width 180ms var(--ease), height 180ms var(--ease), border-color 180ms ease, background-color 180ms ease, opacity 150ms ease;
+      }
+
+      .custom-cursor-ring.is-hover {
+        width: 50px;
+        height: 50px;
+        border-color: var(--or-clair);
+        background-color: rgba(201, 162, 75, 0.08);
+      }
+    }
+
+    /* ==========================================================================
+       1. BANDEAU FIN DE DÉMONSTRATION
+       ========================================================================== */
+    .demo-banner {
+      background: linear-gradient(90deg, #b58d35 0%, var(--or) 50%, #b58d35 100%);
+      color: #090807;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      padding: 8px 16px;
+    }
+
+    /* ==========================================================================
+       2. EN-TÊTE MINIMAL AVEC MENU
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(9, 8, 7, 0.9);
+      border-bottom: 1px solid var(--bordure-subtile);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 64px;
+    }
+
+    .brand {
+      font-family: var(--font-titres);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--or);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      color: var(--texte-doux);
+      white-space: nowrap;
+      position: relative;
+      padding: 6px 0;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--or);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--blanc-casse);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-header {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background-color: var(--or);
+      color: #090807;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 180ms ease, transform 180ms var(--ease);
+    }
+
+    .btn-header:hover {
+      background-color: var(--or-clair);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--bordure-or);
+      color: var(--blanc-casse);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 20px 20px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--bordure-subtile);
+    }
+
+    .mobile-menu.is-open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: var(--blanc-casse);
+      font-size: 0.95rem;
+    }
+
+    .mobile-menu a:hover {
+      background-color: var(--bg-surface-2);
+      color: var(--or);
+    }
+
+    .mobile-menu .mobile-cta {
+      margin-top: 8px;
+      justify-content: center;
+      background-color: var(--or);
+      color: #090807;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       3. ACCUEIL PLEIN ÉCRAN + FOND 3D THREE.JS
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 98px);
+      display: flex;
+      align-items: center;
+      padding: 56px 0 64px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(201, 162, 75, 0.16), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(201, 162, 75, 0.08), transparent 44%),
+        var(--bg-noir);
+      border-bottom: 1px solid var(--bordure-subtile);
+    }
+
+    .hero-canvas-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-content-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--or-clair);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-titres);
+      font-size: clamp(2.4rem, 6vw, 4.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--blanc-casse);
+      text-wrap: balance;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--or);
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      font-size: 1.03rem;
+      color: var(--texte-doux);
+      max-width: 52ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      transition: transform 180ms var(--ease), background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--or);
+      color: #090807;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--or-clair);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: rgba(18, 16, 14, 0.72);
+      color: var(--blanc-casse);
+      border: 1px solid var(--bordure-or);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--or-clair);
+      color: var(--or-clair);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.84rem;
+      color: var(--texte-discret);
+    }
+
+    /* Cadre photo Hero avec dégradé de secours et parallaxe */
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--rayon-grand);
+      border: 1px solid var(--bordure-or);
+      background: linear-gradient(145deg, #2a2013 0%, #14110e 55%, #342614 100%);
+    }
+
+    .media-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .media-frame.is-fallback img {
+      display: none;
+    }
+
+    .media-fallback-decor {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 0;
+    }
+
+    .media-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(to top, rgba(9, 8, 7, 0.88) 0%, rgba(9, 8, 7, 0.28) 45%, rgba(9, 8, 7, 0.05) 100%);
+      pointer-events: none;
+    }
+
+    .hero-visual {
+      aspect-ratio: 4 / 5;
+      max-height: 540px;
+      width: 100%;
+      will-change: transform;
+    }
+
+    .hero-visual-caption {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(201, 162, 75, 0.35);
+    }
+
+    .hero-visual-caption strong {
+      display: block;
+      font-family: var(--font-titres);
+      font-size: 1.25rem;
+      color: var(--blanc-casse);
+    }
+
+    .hero-visual-caption span {
+      font-size: 0.82rem;
+      color: var(--or-clair);
+    }
+
+    /* ==========================================================================
+       SECTIONS COMMUNES & APPARITION PROGRESSIVE
+       ========================================================================== */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--bordure-subtile);
+      border-bottom: 1px solid var(--bordure-subtile);
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+      max-width: 660px;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      color: var(--or);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-titres);
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--blanc-casse);
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--texte-doux);
+      font-size: 0.96rem;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 550ms var(--ease), transform 550ms var(--ease);
+    }
+
+    .js-reveal-ready .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .js-reveal-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. SERVICES AVEC INCLINAISON 3D AU SURVOL
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--texte-doux);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--bordure-subtile);
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--blanc-casse);
+      border-color: var(--bordure-or);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--or);
+      color: #090807;
+      border-color: var(--or);
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--bordure-subtile);
+      border-radius: var(--rayon);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 220ms var(--ease), border-color 220ms ease;
+      will-change: transform;
+    }
+
+    .service-card:hover {
+      border-color: var(--bordure-or);
+    }
+
+    .service-card:active {
+      transform: scale(0.985);
+    }
+
+    .service-card.is-hidden {
+      display: none;
+    }
+
+    .service-thumb {
+      height: 180px;
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid var(--bordure-subtile);
+    }
+
+    .service-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .service-cat {
+      font-size: 0.78rem;
+      color: var(--or);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .service-name {
+      font-family: var(--font-titres);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--blanc-casse);
+      margin-bottom: 8px;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--texte-doux);
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bordure-subtile);
+    }
+
+    .service-price {
+      font-weight: 600;
+      color: var(--or-clair);
+      font-size: 1.02rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-price small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--texte-discret);
+    }
+
+    .btn-book-service {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--bordure-or);
+      color: var(--blanc-casse);
+      font-size: 0.84rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-book-service:hover {
+      background-color: var(--or);
+      color: #090807;
+    }
+
+    /* ==========================================================================
+       5. VISITE 360° DU SALON (THREE.JS PANORAMA)
+       ========================================================================== */
+    .panorama-shell {
+      position: relative;
+      border-radius: var(--rayon-grand);
+      overflow: hidden;
+      border: 1px solid var(--bordure-or);
+      background: linear-gradient(135deg, #241b10 0%, #0f0d0b 52%, #2b2113 100%);
+      height: 380px;
+    }
+
+    .panorama-fallback-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .panorama-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .panorama-stage:active {
+      cursor: grabbing;
+    }
+
+    .panorama-hud {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background-color: rgba(9, 8, 7, 0.84);
+      border: 1px solid var(--bordure-or);
+    }
+
+    .panorama-hint {
+      font-size: 0.84rem;
+      color: var(--texte-doux);
+    }
+
+    .panorama-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pano-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--bordure-or);
+      background-color: var(--bg-surface-2);
+      color: var(--blanc-casse);
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .pano-btn:hover {
+      background-color: var(--or);
+      color: #090807;
+    }
+
+    /* ==========================================================================
+       6. CURSEUR AVANT / APRÈS
+       ========================================================================== */
+    .ba-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .ba-stage {
+      position: relative;
+      border-radius: var(--rayon-grand);
+      overflow: hidden;
+      border: 1px solid var(--bordure-or);
+      aspect-ratio: 4 / 3;
+      max-height: 480px;
+      width: 100%;
+      user-select: none;
+      touch-action: pan-y;
+      background-color: var(--bg-surface-2);
+    }
+
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .ba-layer-before {
+      z-index: 2;
+      clip-path: inset(0 calc(100% - var(--ba-pos, 50%)) 0 0);
+      -webkit-clip-path: inset(0 calc(100% - var(--ba-pos, 50%)) 0 0);
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--ba-pos, 50%);
+      width: 2px;
+      background-color: var(--or-clair);
+      z-index: 4;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .ba-layer-after {
+      z-index: 1;
+    }
+
+    .ba-visual {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ba-before-bg {
+      background: linear-gradient(135deg, #1d1a16 0%, #100e0c 100%);
+    }
+
+    .ba-after-bg {
+      background: linear-gradient(135deg, #3a2b14 0%, #17120c 60%, #4b3719 100%);
+    }
+
+    .ba-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ba-visual.is-fallback img {
+      display: none;
+    }
+
+    .ba-tag {
+      position: absolute;
+      bottom: 16px;
+      z-index: 4;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background-color: rgba(9, 8, 7, 0.85);
+      border: 1px solid var(--bordure-or);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blanc-casse);
+      pointer-events: none;
+    }
+
+    .ba-tag-before { left: 16px; }
+    .ba-tag-after { right: 16px; color: var(--or-clair); }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--or);
+      color: #090807;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    .ba-caption-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--bordure-subtile);
+      border-radius: var(--rayon);
+      padding: 26px;
+    }
+
+    .ba-caption-box h3 {
+      font-family: var(--font-titres);
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+      color: var(--blanc-casse);
+    }
+
+    .ba-caption-box p {
+      color: var(--texte-doux);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       7. GALERIE DE 6 RÉALISATIONS + LIGHTBOX PLEIN ÉCRAN
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--rayon);
+      overflow: hidden;
+      border: 1px solid var(--bordure-subtile);
+      aspect-ratio: 4 / 3;
+      text-align: left;
+      width: 100%;
+      transition: border-color 200ms ease, transform 200ms var(--ease);
+    }
+
+    .gallery-item:hover {
+      border-color: var(--or);
+      transform: translateY(-3px);
+    }
+
+    .gallery-item .media-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 0;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gallery-caption strong {
+      display: block;
+      font-family: var(--font-titres);
+      font-size: 1.12rem;
+      color: var(--blanc-casse);
+    }
+
+    .gallery-caption span {
+      font-size: 0.8rem;
+      color: var(--or-clair);
+    }
+
+    /* Lightbox plein écran avec Précédent / Suivant / Clavier */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(6, 5, 4, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--bordure-or);
+      border-radius: var(--rayon-grand);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .lightbox-media {
+      position: relative;
+      min-height: 280px;
+      aspect-ratio: 4 / 3;
+      border: none;
+      border-radius: 0;
+    }
+
+    .lightbox-info {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .lightbox-cat {
+      font-size: 0.8rem;
+      color: var(--or);
+      margin-bottom: 4px;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-titres);
+      font-size: 1.5rem;
+      color: var(--blanc-casse);
+    }
+
+    .lightbox-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--bordure-subtile);
+      font-size: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lightbox-desc {
+      color: var(--texte-doux);
+      font-size: 0.94rem;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--bordure-subtile);
+    }
+
+    .lightbox-nav-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--bordure-or);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .lightbox-nav-btn:hover {
+      background-color: var(--or);
+      color: #090807;
+    }
+
+    .lightbox-counter {
+      font-size: 0.84rem;
+      color: var(--texte-discret);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       8. AVIS CLIENTS
+       ========================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .review-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--bordure-subtile);
+      border-radius: var(--rayon);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .review-stars {
+      color: var(--or);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .review-quote {
+      font-size: 0.94rem;
+      color: var(--blanc-casse);
+      line-height: 1.7;
+    }
+
+    .review-author {
+      padding-top: 14px;
+      border-top: 1px solid var(--bordure-subtile);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-author strong {
+      font-family: var(--font-titres);
+      font-size: 1.05rem;
+      color: var(--or-clair);
+    }
+
+    .review-author span {
+      font-size: 0.8rem;
+      color: var(--texte-discret);
+    }
+
+    /* ==========================================================================
+       9. HORAIRES & ADRESSE
+       ========================================================================== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .info-card {
+      background-color: var(--bg-noir);
+      border: 1px solid var(--bordure-subtile);
+      border-radius: var(--rayon);
+      padding: 28px;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-titres);
+      font-size: 1.45rem;
+      color: var(--blanc-casse);
+      margin-bottom: 18px;
+    }
+
+    .hours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--bordure-subtile);
+      font-size: 0.92rem;
+    }
+
+    .hours-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hours-day {
+      color: var(--texte-doux);
+    }
+
+    .hours-time {
+      color: var(--blanc-casse);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .address-text {
+      color: var(--texte-doux);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+      line-height: 1.75;
+    }
+
+    .address-text strong {
+      display: block;
+      color: var(--or-clair);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       10. CONTACT & RÉSEAUX SOCIAUX
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-row {
+      padding: 18px 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--bordure-subtile);
+      border-radius: var(--rayon);
+    }
+
+    .contact-row small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--or);
+      margin-bottom: 4px;
+    }
+
+    .contact-row a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--blanc-casse);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--bordure-or);
+      font-size: 0.86rem;
+      color: var(--blanc-casse);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .social-link:hover {
+      background-color: var(--or);
+      color: #090807;
+    }
+
+    .booking-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--bordure-or);
+      border-radius: var(--rayon);
+      padding: 26px;
+    }
+
+    .booking-box h3 {
+      font-family: var(--font-titres);
+      font-size: 1.38rem;
+      margin-bottom: 6px;
+    }
+
+    .booking-box p {
+      font-size: 0.88rem;
+      color: var(--texte-doux);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--texte-doux);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--bordure-subtile);
+      background-color: var(--bg-noir);
+      color: var(--blanc-casse);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--or);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       PIED DE PAGE & BOUTON WHATSAPP FLOTTANT
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--bordure-subtile);
+      padding: 36px 0 92px;
+      background-color: var(--bg-noir);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-brand {
+      font-family: var(--font-titres);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--or);
+      margin-bottom: 4px;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: var(--texte-discret);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--texte-doux);
+    }
+
+    .footer-links a:hover {
+      color: var(--or);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background-color: var(--whatsapp);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 180ms var(--ease), background-color 180ms ease;
+    }
+
+    .whatsapp-float:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    .whatsapp-float-label {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+      .js-reveal-ready .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .hero-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .services-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .panorama-shell {
+        height: 460px;
+      }
+
+      .whatsapp-float-label {
+        display: inline;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .btn-header {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 72px 0 80px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 56px;
+      }
+
+      .section {
+        padding: 92px 0;
+      }
+
+      .services-grid,
+      .gallery-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ba-layout {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 40px;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 40px;
+      }
+
+      .lightbox-inner {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .site-footer {
+        padding-bottom: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       CONFIGURATION CENTRALISÉE & VARIABLES IMAGES
+       Modifiez ici le nom, les prix, le numéro WhatsApp et les 8 photos
+       ======================================================================== -->
+  <script>
+    const SALON_CONFIG = {
+      nomSalon: "DEMO SALON",
+      ville: "Abomey-Calavi, Bénin",
+      quartier: "Quartier Zogbadjè, non loin de l'UAC",
+      whatsappNumero: "22900000000", // Format international sans "+" ni espaces
+      telephoneAffiche: "+229 01 00 00 00 00",
+      whatsappMessage: "Bonjour, je souhaite prendre rendez-vous",
+      googleMapsUrl: "https://maps.google.com/?q=Abomey-Calavi,Benin",
+      email: "contact@demosalon-calavi.bj",
+      panoramaImage: "/src/assets/images/salon_panorama_360_1796898690782.jpg",
+      reseaux: {
+        instagram: "https://instagram.com",
+        facebook: "https://facebook.com",
+        tiktok: "https://tiktok.com"
+      },
+      prix: {
+        tresses: "5 000 FCFA",
+        mariee: "25 000 FCFA",
+        soinVisage: "10 000 FCFA",
+        onglerie: "6 000 FCFA",
+        perruque: "8 000 FCFA",
+        pedicure: "7 000 FCFA"
+      },
+      horaires: [
+        { jour: "Mardi - Vendredi", heures: "08h30 - 20h00" },
+        { jour: "Samedi", heures: "08h00 - 20h30" },
+        { jour: "Dimanche", heures: "11h00 - 18h00" },
+        { jour: "Lundi", heures: "Fermé" }
+      ]
+    };
+
+    const IMAGES = {
+      hero: "/src/assets/images/hero_salon_calavi_1796898692698.jpg",       // REMPLACER PAR PHOTO DU CLIENT
+      tresses: "/src/assets/images/transformation_apres_1796898690485.jpg", // REMPLACER PAR PHOTO DU CLIENT
+      mariee: "/src/assets/images/coiffure_mariee_benin_1796898692815.jpg", // REMPLACER PAR PHOTO DU CLIENT
+      soin: "/src/assets/images/soin_ongles_luxe_1796898694321.jpg",        // REMPLACER PAR PHOTO DU CLIENT
+      ongles: "/src/assets/images/soin_ongles_luxe_1796898694321.jpg",      // REMPLACER PAR PHOTO DU CLIENT
+      salon: "/src/assets/images/salon_panorama_360_1796898690782.jpg",     // REMPLACER PAR PHOTO DU CLIENT
+      avant: "/src/assets/images/transformation_avant_1796898691137.jpg",   // REMPLACER PAR PHOTO DU CLIENT
+      apres: "/src/assets/images/transformation_apres_1796898690485.jpg"    // REMPLACER PAR PHOTO DU CLIENT
+    };
+  </script>
+
+  <!-- Curseur doré (ordinateur uniquement) -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- 1. BANDEAU FIN DE DÉMONSTRATION -->
+  <div class="demo-banner">
+    DEMO SALON - Site de démonstration, exemple de ce que vos clientes verraient
+  </div>
+
+  <!-- 2. EN-TÊTE MINIMAL AVEC MENU -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" data-config="nomSalon">DEMO SALON</a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#services">Services</a>
+        <a href="#visite-360">Visite 360°</a>
+        <a href="#avant-apres">Avant / Après</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn-header" data-whatsapp-link>Prendre rendez-vous</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Ouvrir le menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+      <a href="#services">Services &amp; Tarifs</a>
+      <a href="#visite-360">Visite 360° du salon</a>
+      <a href="#avant-apres">Avant / Après</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#avis">Avis clients</a>
+      <a href="#horaires">Horaires &amp; Adresse</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="mobile-cta" data-whatsapp-link>Prendre rendez-vous sur WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 3. ACCUEIL PLEIN ÉCRAN + SCÈNE 3D THREE.JS -->
+    <section class="hero" id="accueil">
+      <div class="hero-canvas-wrap" id="heroCanvasWrap" aria-hidden="true"></div>
+
+      <div class="container hero-content-wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker" data-config="ville">Abomey-Calavi, Bénin</p>
+            <h1 class="hero-title">
+              L'élégance qui révèle votre <em>beauté</em>
+            </h1>
+            <p class="hero-subtitle">
+              Tresses raffinées, coiffures de mariée d'exception, soins du visage éclatants et onglerie soignée dans un écrin chaleureux pensé pour les femmes d'Abomey-Calavi.
+            </p>
+
+            <div class="hero-buttons">
+              <a
+                href="https://wa.me/22900000000?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous"
+                class="btn btn-primary"
+                data-whatsapp-link
+              >
+                Prendre rendez-vous sur WhatsApp
+              </a>
+              <a href="#visite-360" class="btn btn-secondary">
+                Visiter le salon en 360°
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span>Tresses dès <strong data-price="tresses">5 000 FCFA</strong></span>
+              <span>·</span>
+              <span>Accueil sur rendez-vous et sans attente</span>
+            </div>
+          </div>
+
+          <!-- REMPLACER PAR PHOTO DU CLIENT -->
+          <div class="media-frame hero-visual" data-parallax="0.08">
+            <img
+              src="/src/assets/images/hero_salon_calavi_1796898692698.jpg"
+              data-img="hero"
+              loading="lazy"
+              decoding="async"
+              alt="Femme africaine élégante aux tresses soignées et teint lumineux chez DEMO SALON à Abomey-Calavi"
+            />
+            <div class="media-fallback-decor">
+              <svg width="150" height="150" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                <circle cx="80" cy="80" r="68" stroke="#C9A24B" stroke-opacity="0.35" stroke-width="1" />
+                <circle cx="80" cy="80" r="50" stroke="#C9A24B" stroke-opacity="0.68" stroke-width="1.2" stroke-dasharray="4 6" />
+                <path d="M80 34C95 52 104 68 104 86C104 102 93 116 80 124C67 116 56 102 56 86C56 68 65 52 80 34Z" stroke="#E3C47A" stroke-width="1.5" />
+                <circle cx="80" cy="80" r="8" fill="#C9A24B" />
+              </svg>
+            </div>
+            <div class="media-scrim"></div>
+            <div class="hero-visual-caption">
+              <div>
+                <strong data-config="nomSalon">DEMO SALON</strong>
+                <span>Coiffure · Soins · Onglerie</span>
+              </div>
+              <span>Calavi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES AVEC PRIX EN FCFA + INCLINAISON 3D -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Nos prestations</p>
+          <h2 class="section-title">Un savoir-faire d'exception pour chaque envie</h2>
+          <p class="section-desc">
+            Tarifs clairs en FCFA. Touchez ou survolez une prestation et réservez votre place directement sur WhatsApp.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrer les services par catégorie">
+          <button type="button" class="filter-btn is-active" data-filter="tout">Tout voir</button>
+          <button type="button" class="filter-btn" data-filter="coiffure">Coiffure &amp; Tresses</button>
+          <button type="button" class="filter-btn" data-filter="soins">Soins du visage</button>
+          <button type="button" class="filter-btn" data-filter="onglerie">Onglerie</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Tresses -->
+          <article class="service-card reveal" data-category="coiffure" data-tilt>
+            <!-- REMPLACER PAR PHOTO DU CLIENT -->
+            <div class="media-frame service-thumb">
+              <img
+                src="/src/assets/images/transformation_apres_1796898690485.jpg"
+                data-img="tresses"
+                loading="lazy"
+                decoding="async"
+                alt="Tresses knotless et nattes collées réalisées au salon DEMO SALON à Abomey-Calavi"
+              />
+              <div class="media-fallback-decor">
+                <svg width="64" height="64" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.45" />
+                  <path d="M28 24C36 34 36 46 28 56M40 20C48 33 48 47 40 60M52 24C44 34 44 46 52 56" stroke="#E3C47A" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+            </div>
+            <div class="service-body">
+              <div>
+                <p class="service-cat">Coiffure &amp; Tresses</p>
+                <h3 class="service-name">Tresses &amp; Nattes</h3>
+                <p class="service-desc">
+                  Knotless légères, box braids, vanilles ou nattes collées fines posées sans tension pour protéger vos racines.
+                </p>
+              </div>
+              <div class="service-footer">
+                <div class="service-price">
+                  <small>À partir de</small>
+                  <span data-price="tresses">5 000 FCFA</span>
+                </div>
+                <a href="#" class="btn-book-service" data-service-book="Tresses &amp; Nattes">Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Coiffure Mariée -->
+          <article class="service-card reveal" data-category="coiffure" data-tilt>
+            <!-- REMPLACER PAR PHOTO DU CLIENT -->
+            <div class="media-frame service-thumb">
+              <img
+                src="/src/assets/images/coiffure_mariee_benin_1796898692815.jpg"
+                data-img="mariee"
+                loading="lazy"
+                decoding="async"
+                alt="Coiffure de mariée béninoise avec chignon sculpté et ornements dorés"
+              />
+              <div class="media-fallback-decor">
+                <svg width="64" height="64" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.45" />
+                  <path d="M24 48C28 32 52 32 56 48C48 54 32 54 24 48Z" stroke="#E3C47A" stroke-width="1.5" />
+                  <circle cx="40" cy="28" r="5" stroke="#E3C47A" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+            </div>
+            <div class="service-body">
+              <div>
+                <p class="service-cat">Cérémonie &amp; Mariage</p>
+                <h3 class="service-name">Coiffure Mariée</h3>
+                <p class="service-desc">
+                  Chignon haute couture, attache traditionnelle ou pose HD invisible, avec essai préalable et retouche le jour J.
+                </p>
+              </div>
+              <div class="service-footer">
+                <div class="service-price">
+                  <small>À partir de</small>
+                  <span data-price="mariee">25 000 FCFA</span>
+                </div>
+                <a href="#" class="btn-book-service" data-service-book="Coiffure Mariée">Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Soin du Visage -->
+          <article class="service-card reveal" data-category="soins" data-tilt>
+            <!-- REMPLACER PAR PHOTO DU CLIENT -->
+            <div class="media-frame service-thumb">
+              <img
+                src="/src/assets/images/soin_ongles_luxe_1796898694321.jpg"
+                data-img="soin"
+                loading="lazy"
+                decoding="async"
+                alt="Soin du visage éclat en cabine apaisante pour peau noire et métissée"
+              />
+              <div class="media-fallback-decor">
+                <svg width="64" height="64" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.45" />
+                  <path d="M40 20C49 30 53 40 40 58C27 40 31 30 40 20Z" stroke="#E3C47A" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+            </div>
+            <div class="service-body">
+              <div>
+                <p class="service-cat">Esthétique</p>
+                <h3 class="service-name">Soin du Visage</h3>
+                <p class="service-desc">
+                  Nettoyage profond, vapeur douce, gommage et masque nourrissant formulés pour un teint unifié et lumineux.
+                </p>
+              </div>
+              <div class="service-footer">
+                <div class="service-price">
+                  <small>À partir de</small>
+                  <span data-price="soinVisage">10 000 FCFA</span>
+                </div>
+                <a href="#" class="btn-book-service" data-service-book="Soin du Visage">Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Onglerie -->
+          <article class="service-card reveal" data-category="onglerie" data-tilt>
+            <!-- REMPLACER PAR PHOTO DU CLIENT -->
+            <div class="media-frame service-thumb">
+              <img
+                src="/src/assets/images/soin_ongles_luxe_1796898694321.jpg"
+                data-img="ongles"
+                loading="lazy"
+                decoding="async"
+                alt="Pose d'ongles en gel nude avec finition feuille d'or chez DEMO SALON"
+              />
+              <div class="media-fallback-decor">
+                <svg width="64" height="64" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.45" />
+                  <rect x="31" y="22" width="18" height="36" rx="9" stroke="#E3C47A" stroke-width="1.5" />
+                  <line x1="35" y1="32" x2="45" y2="32" stroke="#C9A24B" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+            </div>
+            <div class="service-body">
+              <div>
+                <p class="service-cat">Onglerie</p>
+                <h3 class="service-name">Pose d'Ongles &amp; Manucure</h3>
+                <p class="service-desc">
+                  Vernis semi-permanent, gel sculpté ou capsules avec finitions nacrées, french ou touches dorées délicates.
+                </p>
+              </div>
+              <div class="service-footer">
+                <div class="service-price">
+                  <small>À partir de</small>
+                  <span data-price="onglerie">6 000 FCFA</span>
+                </div>
+                <a href="#" class="btn-book-service" data-service-book="Pose d'Ongles">Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tissage & Perruque -->
+          <article class="service-card reveal" data-category="coiffure" data-tilt>
+            <!-- REMPLACER PAR PHOTO DU CLIENT -->
+            <div class="media-frame service-thumb">
+              <img
+                src="/src/assets/images/salon_panorama_360_1796898690782.jpg"
+                data-img="salon"
+                loading="lazy"
+                decoding="async"
+                alt="Pose de perruque lace frontal invisible dans l'espace coiffure de DEMO SALON"
+              />
+              <div class="media-fallback-decor">
+                <svg width="64" height="64" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.45" />
+                  <path d="M26 52C26 34 32 24 40 24C48 24 54 34 54 52" stroke="#E3C47A" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+            </div>
+            <div class="service-body">
+              <div>
+                <p class="service-cat">Coiffure</p>
+                <h3 class="service-name">Pose Perruque &amp; Tissage</h3>
+                <p class="service-desc">
+                  Tresses de base plates, fonte naturelle du tulle, brushing soyeux et mise en forme sur mesure.
+                </p>
+              </div>
+              <div class="service-footer">
+                <div class="service-price">
+                  <small>À partir de</small>
+                  <span data-price="perruque">8 000 FCFA</span>
+                </div>
+                <a href="#" class="btn-book-service" data-service-book="Pose Perruque &amp; Tissage">Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pédicure -->
+          <article class="service-card reveal" data-category="onglerie" data-tilt>
+            <!-- REMPLACER PAR PHOTO DU CLIENT -->
+            <div class="media-frame service-thumb">
+              <img
+                src="/src/assets/images/transformation_apres_1796898690485.jpg"
+                data-img="apres"
+                loading="lazy"
+                decoding="async"
+                alt="Beauté des pieds et pédicure spa relaxante au salon"
+              />
+              <div class="media-fallback-decor">
+                <svg width="64" height="64" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.45" />
+                  <circle cx="40" cy="40" r="14" stroke="#E3C47A" stroke-width="1.5" />
+                  <circle cx="40" cy="40" r="4" fill="#C9A24B" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+            </div>
+            <div class="service-body">
+              <div>
+                <p class="service-cat">Beauté des pieds</p>
+                <h3 class="service-name">Pédicure Spa</h3>
+                <p class="service-desc">
+                  Bain tiède aux huiles parfumées, gommage lissant, soin complet des cuticules et pose de vernis brillant.
+                </p>
+              </div>
+              <div class="service-footer">
+                <div class="service-price">
+                  <small>À partir de</small>
+                  <span data-price="pedicure">7 000 FCFA</span>
+                </div>
+                <a href="#" class="btn-book-service" data-service-book="Pédicure Spa">Réserver</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VISITE 360° DU SALON -->
+    <section class="section section-alt" id="visite-360">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Immersion 360°</p>
+          <h2 class="section-title">Entrez dans le salon</h2>
+          <p class="section-desc">
+            Faites glisser l'image au doigt ou à la souris pour explorer notre espace coiffure, nos miroirs lumineux et nos cabines de soin.
+          </p>
+        </div>
+
+        <!-- REMPLACER PAR PHOTO DU CLIENT (images/panorama.jpg) -->
+        <div class="panorama-shell reveal">
+          <img
+            src="/src/assets/images/salon_panorama_360_1796898690782.jpg"
+            data-img="salon"
+            loading="lazy"
+            decoding="async"
+            class="panorama-fallback-img"
+            alt="Vue intérieure du salon de coiffure et de beauté DEMO SALON à Abomey-Calavi"
+          />
+          <div class="panorama-stage" id="panoramaStage" aria-label="Visite interactive à 360 degrés du salon"></div>
+
+          <div class="panorama-hud">
+            <span class="panorama-hint" id="panoramaStatus">Glissez pour regarder autour de vous à 360°</span>
+            <div class="panorama-controls">
+              <button type="button" class="pano-btn" id="panoLeft" aria-label="Tourner à gauche">← Gauche</button>
+              <button type="button" class="pano-btn" id="panoRight" aria-label="Tourner à droite">Droite →</button>
+              <button type="button" class="pano-btn" id="panoAuto">Pause rotation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CURSEUR AVANT / APRÈS -->
+    <section class="section" id="avant-apres">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Transformation</p>
+          <h2 class="section-title">Avant / Après une séance au salon</h2>
+          <p class="section-desc">
+            Déplacez le curseur de gauche à droite pour comparer la préparation et le résultat final d'une coiffure tressée sur mesure.
+          </p>
+        </div>
+
+        <div class="ba-layout reveal">
+          <div class="ba-stage" id="baStage">
+            <!-- APRÈS -->
+            <div class="ba-layer ba-layer-after">
+              <!-- REMPLACER PAR PHOTO DU CLIENT -->
+              <div class="ba-visual ba-after-bg">
+                <img
+                  src="/src/assets/images/transformation_apres_1796898690485.jpg"
+                  data-img="apres"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Résultat final après tresses knotless brillantes et contours nets"
+                />
+                <div class="media-fallback-decor">
+                  <svg width="96" height="96" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <circle cx="50" cy="50" r="38" stroke="#E3C47A" stroke-width="1.4" />
+                    <path d="M36 28C46 42 46 58 36 72M50 22C60 40 60 60 50 78M64 28C54 42 54 58 64 72" stroke="#E3C47A" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+              <span class="ba-tag ba-tag-after">Après · Finition soignée</span>
+            </div>
+
+            <!-- AVANT -->
+            <div class="ba-layer ba-layer-before" id="baBeforeLayer">
+              <!-- REMPLACER PAR PHOTO DU CLIENT -->
+              <div class="ba-visual ba-before-bg">
+                <img
+                  src="/src/assets/images/transformation_avant_1796898691137.jpg"
+                  data-img="avant"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Cheveux naturels avant la séance de tressage au salon"
+                />
+                <div class="media-fallback-decor">
+                  <svg width="96" height="96" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <circle cx="50" cy="50" r="38" stroke="#918779" stroke-dasharray="4 5" stroke-width="1.2" />
+                    <path d="M35 60C35 42 42 32 50 32C58 32 65 42 65 60" stroke="#C8C0B4" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+              <span class="ba-tag ba-tag-before">Avant · Préparation</span>
+            </div>
+
+            <div class="ba-divider" aria-hidden="true"></div>
+
+            <div class="ba-handle" id="baHandle" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-10px;">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+
+            <input
+              type="range"
+              min="5"
+              max="95"
+              value="50"
+              class="ba-range"
+              id="baRange"
+              aria-label="Comparer avant et après la coiffure"
+            />
+          </div>
+
+          <div class="ba-caption-box">
+            <h3>Soin du cuir chevelu &amp; tresses sans tension</h3>
+            <p>
+              Chaque prestation commence par une hydratation douce et un démêlage respectueux, avant un tressage régulier qui sublime votre visage sans fragiliser vos tempes.
+            </p>
+            <a href="#" class="btn btn-primary btn-full" data-service-book="Tresses Knotless (Avant/Après)">
+              Réserver cette transformation
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERIE DE 6 RÉALISATIONS -->
+    <section class="section section-alt" id="galerie">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Portfolio du salon</p>
+          <h2 class="section-title">Nos plus belles réalisations</h2>
+          <p class="section-desc">
+            Cliquez sur une réalisation pour l'afficher en grand format et naviguer d'un modèle à l'autre.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- REMPLACER PAR PHOTO DU CLIENT -->
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-gallery-index="0"
+            data-gallery-key="tresses"
+            data-gallery-cat="Coiffure"
+            data-gallery-title="Tresses Knotless Longues"
+            data-gallery-desc="Tresses légères sans nœud à la racine, souples dès le premier jour et durables plus d'un mois."
+          >
+            <div class="media-frame" data-parallax="0.03">
+              <img src="/src/assets/images/transformation_apres_1796898690485.jpg" data-img="tresses" loading="lazy" decoding="async" alt="Tresses knotless longues réalisées à Abomey-Calavi" />
+              <div class="media-fallback-decor">
+                <svg width="72" height="72" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.5" />
+                  <path d="M28 24C36 34 36 46 28 56M40 20C48 33 48 47 40 60M52 24C44 34 44 46 52 56" stroke="#E3C47A" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+              <div class="gallery-caption">
+                <div>
+                  <strong>Tresses Knotless</strong>
+                  <span>Coiffure</span>
+                </div>
+                <span>Agrandir</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- REMPLACER PAR PHOTO DU CLIENT -->
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-gallery-index="1"
+            data-gallery-key="mariee"
+            data-gallery-cat="Cérémonie"
+            data-gallery-title="Chignon de Mariée Royal"
+            data-gallery-desc="Coiffure structurée avec finitions soyeuses et accessoires dorés, pensée pour rester impeccable du matin au soir."
+          >
+            <div class="media-frame" data-parallax="0.03">
+              <img src="/src/assets/images/coiffure_mariee_benin_1796898692815.jpg" data-img="mariee" loading="lazy" decoding="async" alt="Chignon de mariée élégant avec accessoires dorés" />
+              <div class="media-fallback-decor">
+                <svg width="72" height="72" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.5" />
+                  <path d="M24 48C28 32 52 32 56 48C48 54 32 54 24 48Z" stroke="#E3C47A" stroke-width="1.5" />
+                  <circle cx="40" cy="28" r="5" stroke="#E3C47A" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+              <div class="gallery-caption">
+                <div>
+                  <strong>Chignon Mariée</strong>
+                  <span>Cérémonie</span>
+                </div>
+                <span>Agrandir</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- REMPLACER PAR PHOTO DU CLIENT -->
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-gallery-index="2"
+            data-gallery-key="soin"
+            data-gallery-cat="Esthétique"
+            data-gallery-title="Soin du Visage Éclat"
+            data-gallery-desc="Protocole purifiant et hydratant en cabine calme pour réveiller l'éclat naturel du teint."
+          >
+            <div class="media-frame" data-parallax="0.03">
+              <img src="/src/assets/images/soin_ongles_luxe_1796898694321.jpg" data-img="soin" loading="lazy" decoding="async" alt="Soin du visage apaisant en cabine esthétique" />
+              <div class="media-fallback-decor">
+                <svg width="72" height="72" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.5" />
+                  <path d="M40 20C49 30 53 40 40 58C27 40 31 30 40 20Z" stroke="#E3C47A" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+              <div class="gallery-caption">
+                <div>
+                  <strong>Soin Visage Éclat</strong>
+                  <span>Esthétique</span>
+                </div>
+                <span>Agrandir</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- REMPLACER PAR PHOTO DU CLIENT -->
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-gallery-index="3"
+            data-gallery-key="ongles"
+            data-gallery-cat="Onglerie"
+            data-gallery-title="Manucure Gel Nude &amp; Or"
+            data-gallery-desc="Pose amande douce en gel résistant avec reflets champagne et feuille d'or discrète."
+          >
+            <div class="media-frame" data-parallax="0.03">
+              <img src="/src/assets/images/soin_ongles_luxe_1796898694321.jpg" data-img="ongles" loading="lazy" decoding="async" alt="Manucure gel nude et feuille d'or" />
+              <div class="media-fallback-decor">
+                <svg width="72" height="72" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.5" />
+                  <rect x="31" y="22" width="18" height="36" rx="9" stroke="#E3C47A" stroke-width="1.5" />
+                  <line x1="35" y1="32" x2="45" y2="32" stroke="#C9A24B" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+              <div class="gallery-caption">
+                <div>
+                  <strong>Onglerie Gel Nude</strong>
+                  <span>Onglerie</span>
+                </div>
+                <span>Agrandir</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- REMPLACER PAR PHOTO DU CLIENT -->
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-gallery-index="4"
+            data-gallery-key="hero"
+            data-gallery-cat="Coiffure"
+            data-gallery-title="Nattes Collées Sculptées"
+            data-gallery-desc="Tracé géométrique précis, tenue impeccable et soin hydratant léger en finition."
+          >
+            <div class="media-frame" data-parallax="0.03">
+              <img src="/src/assets/images/hero_salon_calavi_1796898692698.jpg" data-img="hero" loading="lazy" decoding="async" alt="Nattes collées fines avec finitions soignées" />
+              <div class="media-fallback-decor">
+                <svg width="72" height="72" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.5" />
+                  <path d="M26 28Q40 36 54 28M24 40Q40 48 56 40M26 52Q40 60 54 52" stroke="#E3C47A" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+              <div class="gallery-caption">
+                <div>
+                  <strong>Nattes Collées</strong>
+                  <span>Coiffure</span>
+                </div>
+                <span>Agrandir</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- REMPLACER PAR PHOTO DU CLIENT -->
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-gallery-index="5"
+            data-gallery-key="salon"
+            data-gallery-cat="Ambiance"
+            data-gallery-title="L'Espace Coiffure &amp; Détente"
+            data-gallery-desc="Un salon climatisé, calme et lumineux au cœur d'Abomey-Calavi pour un vrai moment à vous."
+          >
+            <div class="media-frame" data-parallax="0.03">
+              <img src="/src/assets/images/salon_panorama_360_1796898690782.jpg" data-img="salon" loading="lazy" decoding="async" alt="Intérieur chic et lumineux du salon DEMO SALON" />
+              <div class="media-fallback-decor">
+                <svg width="72" height="72" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke="#C9A24B" stroke-opacity="0.5" />
+                  <circle cx="40" cy="40" r="14" stroke="#E3C47A" stroke-width="1.5" />
+                  <circle cx="40" cy="40" r="4" fill="#C9A24B" />
+                </svg>
+              </div>
+              <div class="media-scrim"></div>
+              <div class="gallery-caption">
+                <div>
+                  <strong>Le Salon</strong>
+                  <span>Abomey-Calavi</span>
+                </div>
+                <span>Agrandir</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 3 AVIS CLIENTS AVEC PRÉNOMS BÉNINOIS -->
+    <section class="section" id="avis">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Témoignages</p>
+          <h2 class="section-title">La confiance de nos clientes à Calavi</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div>
+              <div class="review-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+              <p class="review-quote">
+                « Mes tresses knotless ont tenu cinq semaines sans jamais tirer sur mes bords. L'accueil est doux, le salon est climatisé et on respecte vraiment l'heure du rendez-vous. »
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Fifamè A.</strong>
+              <span>Tresses Knotless</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div>
+              <div class="review-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+              <p class="review-quote">
+                « Pour mon mariage à Abomey-Calavi, ma coiffure et mes ongles ont fait sensation. Tout est resté parfait de la mairie jusqu'à la fin de la réception. »
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Sèna H.</strong>
+              <span>Coiffure Mariée</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div>
+              <div class="review-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+              <p class="review-quote">
+                « Un vrai havre de paix. J'ai profité d'un soin du visage et d'une pose gel nude le même après-midi : mon teint est rayonnant et ma manucure est impeccable. »
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Nadine K.</strong>
+              <span>Soin &amp; Onglerie</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HORAIRES, ADRESSE & LIEN GOOGLE MAPS -->
+    <section class="section section-alt" id="horaires">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Horaires &amp; Localisation</p>
+          <h2 class="section-title">Nous retrouver facilement</h2>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card reveal">
+            <h3>Horaires d'ouverture</h3>
+            <ul class="hours-list" id="hoursList">
+              <li>
+                <span class="hours-day">Mardi - Vendredi</span>
+                <span class="hours-time">08h30 - 20h00</span>
+              </li>
+              <li>
+                <span class="hours-day">Samedi</span>
+                <span class="hours-time">08h00 - 20h30</span>
+              </li>
+              <li>
+                <span class="hours-day">Dimanche</span>
+                <span class="hours-time">11h00 - 18h00</span>
+              </li>
+              <li>
+                <span class="hours-day">Lundi</span>
+                <span class="hours-time">Fermé</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card reveal">
+            <h3>Adresse du salon</h3>
+            <div class="address-text">
+              <strong data-config="nomSalon">DEMO SALON</strong>
+              <span data-config="quartier">Quartier Zogbadjè, non loin de l'UAC</span><br />
+              <span data-config="ville">Abomey-Calavi, Bénin</span>
+            </div>
+            <a
+              href="https://maps.google.com/?q=Abomey-Calavi,Benin"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              id="mapsLink"
+            >
+              Ouvrir l'itinéraire Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT & RÉSEAUX SOCIAUX -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Contact &amp; Réservation</p>
+          <h2 class="section-title">Réservez votre moment beauté</h2>
+          <p class="section-desc">
+            Contactez-nous par téléphone, WhatsApp ou sur nos réseaux sociaux pour connaître les créneaux disponibles aujourd'hui.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-details reveal">
+            <div class="contact-row">
+              <small>Téléphone &amp; WhatsApp</small>
+              <a href="tel:+22900000000" id="phoneLink" data-config="telephoneAffiche">+229 01 00 00 00 00</a>
+            </div>
+
+            <div class="contact-row">
+              <small>E-mail</small>
+              <a href="mailto:contact@demosalon-calavi.bj" id="emailLink" data-config="email">contact@demosalon-calavi.bj</a>
+            </div>
+
+            <div class="contact-row">
+              <small>Réseaux sociaux</small>
+              <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" data-social="instagram">Instagram</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" data-social="facebook">Facebook</a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link" data-social="tiktok">TikTok</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="booking-box reveal" id="quickBookingForm">
+            <h3>Message rapide sur WhatsApp</h3>
+            <p>Préparez votre demande de rendez-vous en quelques secondes.</p>
+
+            <div class="form-group">
+              <label for="bookingName">Votre prénom</label>
+              <input type="text" id="bookingName" class="form-control" placeholder="Ex. Fifamè" />
+            </div>
+
+            <div class="form-group">
+              <label for="bookingService">Prestation souhaitée</label>
+              <select id="bookingService" class="form-control">
+                <option value="Tresses &amp; Nattes">Tresses &amp; Nattes (dès 5 000 FCFA)</option>
+                <option value="Coiffure Mariée">Coiffure Mariée (dès 25 000 FCFA)</option>
+                <option value="Soin du Visage">Soin du Visage (dès 10 000 FCFA)</option>
+                <option value="Pose d'Ongles &amp; Manucure">Pose d'Ongles &amp; Manucure (dès 6 000 FCFA)</option>
+                <option value="Pose Perruque &amp; Tissage">Pose Perruque &amp; Tissage (dès 8 000 FCFA)</option>
+                <option value="Pédicure Spa">Pédicure Spa (dès 7 000 FCFA)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingWhen">Jour ou heure souhaitée (facultatif)</label>
+              <input type="text" id="bookingWhen" class="form-control" placeholder="Ex. Samedi matin à 10h" />
+            </div>
+
+            <a
+              href="https://wa.me/22900000000?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="quickWhatsappBtn"
+              class="btn btn-primary btn-full"
+            >
+              Envoyer sur WhatsApp
+            </a>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand" data-config="nomSalon">DEMO SALON</p>
+        <p class="footer-copy">
+          © <span id="currentYear">2026</span> <span data-config="nomSalon">DEMO SALON</span> — <span data-config="ville">Abomey-Calavi, Bénin</span>. Site de démonstration.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#visite-360">Visite 360°</a>
+        <a href="#avant-apres">Avant / Après</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOUTON FLOTTANT WHATSAPP -->
+  <a
+    href="https://wa.me/22900000000?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Prendre rendez-vous sur WhatsApp"
+    data-whatsapp-link
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2ZM17.85 16.06C17.6 16.76 16.41 17.4 15.84 17.48C15.33 17.55 14.68 17.58 13.97 17.35C13.53 17.21 12.97 17.02 12.25 16.71C9.22 15.4 7.24 12.35 7.09 12.15C6.94 11.95 5.86 10.51 5.86 9.02C5.86 7.53 6.64 6.8 6.92 6.5C7.2 6.2 7.53 6.12 7.73 6.12C7.93 6.12 8.13 6.12 8.31 6.13C8.5 6.14 8.75 6.06 9 6.66C9.25 7.27 9.86 8.76 9.93 8.91C10.01 9.06 10.06 9.24 9.96 9.44C9.86 9.64 9.81 9.76 9.66 9.94C9.51 10.12 9.35 10.34 9.21 10.48C9.06 10.63 8.9 10.79 9.08 11.1C9.26 11.4 9.88 12.42 10.8 13.24C11.98 14.29 12.98 14.62 13.28 14.77C13.58 14.92 13.76 14.89 13.94 14.69C14.12 14.49 14.7 13.8 14.9 13.5C15.1 13.2 15.3 13.25 15.58 13.35C15.86 13.45 17.34 14.18 17.64 14.33C17.94 14.48 18.14 14.55 18.21 14.68C18.29 14.81 18.29 15.42 17.85 16.06Z" />
+    </svg>
+    <span class="whatsapp-float-label">WhatsApp</span>
+  </a>
+
+  <!-- LIGHTBOX PLEIN ÉCRAN GALERIE (SUIVANT / PRÉCÉDENT / CLAVIER) -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="media-frame lightbox-media" id="lightboxMedia">
+        <img id="lightboxImg" src="" alt="" loading="lazy" decoding="async" />
+        <div class="media-fallback-decor">
+          <svg width="110" height="110" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="46" stroke="#C9A24B" stroke-opacity="0.55" stroke-width="1.2" />
+            <circle cx="60" cy="60" r="24" stroke="#E3C47A" stroke-width="1.4" />
+            <circle cx="60" cy="60" r="6" fill="#C9A24B" />
+          </svg>
+        </div>
+        <div class="media-scrim"></div>
+      </div>
+
+      <div class="lightbox-info">
+        <div>
+          <div class="lightbox-top">
+            <div>
+              <p class="lightbox-cat" id="lightboxCat">Réalisation</p>
+              <h3 class="lightbox-title" id="lightboxTitle">Modèle</h3>
+            </div>
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer la galerie">×</button>
+          </div>
+          <p class="lightbox-desc" id="lightboxDesc" style="margin-top: 14px;"></p>
+        </div>
+
+        <div>
+          <a href="#" id="lightboxWhatsapp" class="btn btn-primary btn-full" target="_blank" rel="noopener noreferrer" style="margin-bottom: 14px;">
+            Demander ce modèle sur WhatsApp
+          </a>
+          <div class="lightbox-nav">
+            <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Image précédente">← Précédent</button>
+            <span class="lightbox-counter" id="lightboxCounter">1 / 6</span>
+            <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Image suivante">Suivant →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SCRIPTS INTERACTIFS & 3D THREE.JS (CHARGÉS APRÈS LE CONTENU)
+       ======================================================================== -->
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isDesktopPointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      function buildWhatsappUrl(customText) {
+        const message = customText || SALON_CONFIG.whatsappMessage;
+        return "https://wa.me/" + SALON_CONFIG.whatsappNumero + "?text=" + encodeURIComponent(message);
+      }
+
+      /* ----------------------------------------------------------------------
+         1. HYDRATATION DE LA CONFIGURATION & IMAGES DE SECOURS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll("[data-config]").forEach(function (el) {
+        const key = el.getAttribute("data-config");
+        if (SALON_CONFIG[key]) el.textContent = SALON_CONFIG[key];
+      });
+
+      document.querySelectorAll("[data-price]").forEach(function (el) {
+        const key = el.getAttribute("data-price");
+        if (SALON_CONFIG.prix && SALON_CONFIG.prix[key]) el.textContent = SALON_CONFIG.prix[key];
+      });
+
+      document.querySelectorAll("img[data-img]").forEach(function (img) {
+        const key = img.getAttribute("data-img");
+        const src = IMAGES[key];
+        const parent = img.parentElement;
+
+        function activateFallback() {
+          if (parent) parent.classList.add("is-fallback");
+        }
+
+        function clearFallback() {
+          if (parent) parent.classList.remove("is-fallback");
+        }
+
+        img.addEventListener("load", clearFallback);
+        img.addEventListener("error", activateFallback);
+        if (src) {
+          clearFallback();
+          if (img.getAttribute("src") !== src) {
+            img.setAttribute("src", src);
+          }
+        } else {
+          activateFallback();
+        }
+      });
+
+      document.querySelectorAll("[data-whatsapp-link]").forEach(function (link) {
+        link.setAttribute("href", buildWhatsappUrl());
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+
+      document.querySelectorAll("[data-service-book]").forEach(function (link) {
+        const serviceName = link.getAttribute("data-service-book");
+        link.setAttribute("href", buildWhatsappUrl(SALON_CONFIG.whatsappMessage + " pour : " + serviceName));
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+
+      const hoursList = document.getElementById("hoursList");
+      if (hoursList && Array.isArray(SALON_CONFIG.horaires)) {
+        hoursList.innerHTML = SALON_CONFIG.horaires
+          .map(function (item) {
+            return '<li><span class="hours-day">' + item.jour + '</span><span class="hours-time">' + item.heures + '</span></li>';
+          })
+          .join("");
+      }
+
+      const phoneLink = document.getElementById("phoneLink");
+      if (phoneLink) phoneLink.setAttribute("href", "tel:+" + SALON_CONFIG.whatsappNumero);
+
+      const emailLink = document.getElementById("emailLink");
+      if (emailLink && SALON_CONFIG.email) emailLink.setAttribute("href", "mailto:" + SALON_CONFIG.email);
+
+      const mapsLink = document.getElementById("mapsLink");
+      if (mapsLink && SALON_CONFIG.googleMapsUrl) mapsLink.setAttribute("href", SALON_CONFIG.googleMapsUrl);
+
+      document.querySelectorAll("[data-social]").forEach(function (link) {
+        const key = link.getAttribute("data-social");
+        if (SALON_CONFIG.reseaux && SALON_CONFIG.reseaux[key]) link.setAttribute("href", SALON_CONFIG.reseaux[key]);
+      });
+
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      /* ----------------------------------------------------------------------
+         2. MENU MOBILE
+         ---------------------------------------------------------------------- */
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = mobileMenu.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        mobileMenu.querySelectorAll("a").forEach(function (item) {
+          item.addEventListener("click", function () {
+            mobileMenu.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. FILTRES DES SERVICES & INCLINAISON 3D AU SURVOL
+         ---------------------------------------------------------------------- */
+      const filterButtons = document.querySelectorAll("[data-filter]");
+      const serviceCards = document.querySelectorAll("#servicesGrid .service-card");
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const selected = btn.getAttribute("data-filter");
+          filterButtons.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+
+          serviceCards.forEach(function (card) {
+            const cat = card.getAttribute("data-category");
+            if (selected === "tout" || cat === selected) {
+              card.classList.remove("is-hidden");
+            } else {
+              card.classList.add("is-hidden");
+            }
+          });
+        });
+      });
+
+      if (isDesktopPointer && !prefersReducedMotion) {
+        document.querySelectorAll("[data-tilt]").forEach(function (card) {
+          card.addEventListener("mousemove", function (e) {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            const rx = (-py * 7).toFixed(2);
+            const ry = (px * 7).toFixed(2);
+            card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)";
+          });
+          card.addEventListener("mouseleave", function () {
+            card.style.transform = "";
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. CURSEUR AVANT / APRÈS
+         ---------------------------------------------------------------------- */
+      const baStage = document.getElementById("baStage");
+      const baRange = document.getElementById("baRange");
+      const baHandle = document.getElementById("baHandle");
+
+      function updateBeforeAfter(val) {
+        if (baStage) baStage.style.setProperty("--ba-pos", val + "%");
+        if (baHandle) baHandle.style.left = val + "%";
+      }
+
+      if (baRange) {
+        updateBeforeAfter(baRange.value);
+        baRange.addEventListener("input", function () {
+          updateBeforeAfter(baRange.value);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. GALERIE PLEIN ÉCRAN (SUIVANT / PRÉCÉDENT / CLAVIER)
+         ---------------------------------------------------------------------- */
+      const galleryButtons = Array.from(document.querySelectorAll("#galleryGrid .gallery-item"));
+      const lightbox = document.getElementById("galleryLightbox");
+      const lightboxMedia = document.getElementById("lightboxMedia");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCat = document.getElementById("lightboxCat");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const lightboxDesc = document.getElementById("lightboxDesc");
+      const lightboxWhatsapp = document.getElementById("lightboxWhatsapp");
+      const lightboxCounter = document.getElementById("lightboxCounter");
+      const lightboxClose = document.getElementById("lightboxClose");
+      const lightboxPrev = document.getElementById("lightboxPrev");
+      const lightboxNext = document.getElementById("lightboxNext");
+      let activeGalleryIdx = 0;
+
+      function renderLightbox(index) {
+        if (!galleryButtons.length) return;
+        activeGalleryIdx = (index + galleryButtons.length) % galleryButtons.length;
+        const btn = galleryButtons[activeGalleryIdx];
+        const key = btn.getAttribute("data-gallery-key");
+        const cat = btn.getAttribute("data-gallery-cat") || "Réalisation";
+        const title = btn.getAttribute("data-gallery-title") || "";
+        const desc = btn.getAttribute("data-gallery-desc") || "";
+
+        if (lightboxCat) lightboxCat.textContent = cat;
+        if (lightboxTitle) lightboxTitle.textContent = title;
+        if (lightboxDesc) lightboxDesc.textContent = desc;
+        if (lightboxCounter) lightboxCounter.textContent = (activeGalleryIdx + 1) + " / " + galleryButtons.length;
+        if (lightboxWhatsapp) {
+          lightboxWhatsapp.setAttribute(
+            "href",
+            buildWhatsappUrl(SALON_CONFIG.whatsappMessage + " pour le modèle : " + title)
+          );
+        }
+
+        if (lightboxImg && lightboxMedia) {
+          lightboxMedia.classList.remove("is-fallback");
+          const src = IMAGES[key] || "";
+          lightboxImg.setAttribute("alt", title);
+          lightboxImg.onerror = function () {
+            lightboxMedia.classList.add("is-fallback");
+          };
+          if (src) {
+            lightboxImg.setAttribute("src", src);
+          } else {
+            lightboxMedia.classList.add("is-fallback");
+          }
+        }
+      }
+
+      function openLightbox(index) {
+        renderLightbox(index);
+        if (lightbox) lightbox.classList.add("is-open");
+      }
+
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.remove("is-open");
+      }
+
+      galleryButtons.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () { openLightbox(idx); });
+      });
+
+      if (lightboxPrev) lightboxPrev.addEventListener("click", function () { renderLightbox(activeGalleryIdx - 1); });
+      if (lightboxNext) lightboxNext.addEventListener("click", function () { renderLightbox(activeGalleryIdx + 1); });
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox || !lightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") renderLightbox(activeGalleryIdx - 1);
+        else if (e.key === "ArrowRight") renderLightbox(activeGalleryIdx + 1);
+      });
+
+      /* ----------------------------------------------------------------------
+         6. FORMULAIRE RAPIDE WHATSAPP
+         ---------------------------------------------------------------------- */
+      const bookingForm = document.getElementById("quickBookingForm");
+      const bookingName = document.getElementById("bookingName");
+      const bookingService = document.getElementById("bookingService");
+      const bookingWhen = document.getElementById("bookingWhen");
+      const quickWhatsappBtn = document.getElementById("quickWhatsappBtn");
+
+      function updateQuickBookingLink() {
+        if (!quickWhatsappBtn) return;
+        const name = (bookingName && bookingName.value ? bookingName.value : "").trim();
+        const service = bookingService ? bookingService.value : "";
+        const when = (bookingWhen && bookingWhen.value ? bookingWhen.value : "").trim();
+
+        let message = name
+          ? "Bonjour, je m'appelle " + name + ". Je souhaite prendre rendez-vous"
+          : SALON_CONFIG.whatsappMessage;
+        if (service) message += " pour : " + service;
+        if (when) message += " (" + when + ")";
+        message += ".";
+        quickWhatsappBtn.setAttribute("href", buildWhatsappUrl(message));
+      }
+
+      if (bookingForm) {
+        updateQuickBookingLink();
+        [bookingName, bookingService, bookingWhen].forEach(function (field) {
+          if (field) {
+            field.addEventListener("input", updateQuickBookingLink);
+            field.addEventListener("change", updateQuickBookingLink);
+          }
+        });
+        bookingForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          updateQuickBookingLink();
+          if (quickWhatsappBtn) quickWhatsappBtn.click();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. APPARITION PROGRESSIVE & PARALLAXE LÉGÈRE
+         ---------------------------------------------------------------------- */
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-reveal-ready");
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      if (!prefersReducedMotion) {
+        const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+        let ticking = false;
+        function updateParallax() {
+          const vh = window.innerHeight;
+          parallaxEls.forEach(function (el) {
+            const factor = parseFloat(el.getAttribute("data-parallax") || "0.04");
+            const rect = el.getBoundingClientRect();
+            const offset = (rect.top + rect.height / 2 - vh / 2) * -factor;
+            el.style.transform = "translate3d(0, " + offset.toFixed(1) + "px, 0)";
+          });
+          ticking = false;
+        }
+        window.addEventListener("scroll", function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateParallax);
+          }
+        }, { passive: true });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. CURSEUR DORÉ PERSONNALISÉ (ORDINATEUR UNIQUEMENT)
+         ---------------------------------------------------------------------- */
+      if (isDesktopPointer && !prefersReducedMotion) {
+        const dot = document.getElementById("cursorDot");
+        const ring = document.getElementById("cursorRing");
+        if (dot && ring) {
+          document.body.classList.add("has-custom-cursor");
+          let mx = -100, my = -100, rx = -100, ry = -100;
+
+          window.addEventListener("mousemove", function (e) {
+            mx = e.clientX;
+            my = e.clientY;
+            dot.style.transform = "translate3d(" + (mx - 4) + "px, " + (my - 4) + "px, 0)";
+          }, { passive: true });
+
+          document.querySelectorAll("a, button, input, select, .service-card, .gallery-item").forEach(function (el) {
+            el.addEventListener("mouseenter", function () { ring.classList.add("is-hover"); });
+            el.addEventListener("mouseleave", function () { ring.classList.remove("is-hover"); });
+          });
+
+          function animateCursor() {
+            rx += (mx - rx) * 0.18;
+            ry += (my - ry) * 0.18;
+            const offset = ring.classList.contains("is-hover") ? 25 : 17;
+            ring.style.transform = "translate3d(" + (rx - offset) + "px, " + (ry - offset) + "px, 0)";
+            requestAnimationFrame(animateCursor);
+          }
+          requestAnimationFrame(animateCursor);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         9. SCÈNES THREE.JS (HERO 3D + VISITE 360°) CHARGÉES APRÈS LE TEXTE
+         ---------------------------------------------------------------------- */
+      function isSlowEnvironment() {
+        if (prefersReducedMotion) return true;
+        if (navigator.connection) {
+          if (navigator.connection.saveData) return true;
+          if (/slow-2g|2g/.test(navigator.connection.effectiveType || "")) return true;
+        }
+        if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return true;
+        if (navigator.deviceMemory && navigator.deviceMemory <= 2) return true;
+        return false;
+      }
+
+      function createGoldParticleSprite() {
+        const c = document.createElement("canvas");
+        c.width = 64;
+        c.height = 64;
+        const ctx = c.getContext("2d");
+        const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, "rgba(255, 240, 190, 1)");
+        grad.addColorStop(0.35, "rgba(201, 162, 75, 0.75)");
+        grad.addColorStop(1, "rgba(201, 162, 75, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 64, 64);
+        const tex = new THREE.CanvasTexture(c);
+        return tex;
+      }
+
+      function initHero3D() {
+        const container = document.getElementById("heroCanvasWrap");
+        if (!container || typeof THREE === "undefined" || isSlowEnvironment()) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+        } catch (err) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(48, container.clientWidth / Math.max(container.clientHeight, 1), 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        container.appendChild(renderer.domElement);
+
+        const ambient = new THREE.AmbientLight(0xffe8b3, 0.55);
+        scene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xffdfa0, 1.4);
+        keyLight.position.set(5, 6, 6);
+        scene.add(keyLight);
+        const rimLight = new THREE.PointLight(0xc9a24b, 2.2, 24);
+        rimLight.position.set(-4, -2, 4);
+        scene.add(rimLight);
+
+        // Rubans dorés sculptés (3 courbes fluides)
+        const ribbonGroup = new THREE.Group();
+        const ribbonMat = new THREE.MeshStandardMaterial({
+          color: 0xc9a24b,
+          metalness: 0.88,
+          roughness: 0.22,
+          transparent: true,
+          opacity: 0.65
+        });
+
+        for (let r = 0; r < 3; r++) {
+          const pts = [];
+          for (let i = 0; i <= 24; i++) {
+            const t = (i / 24) * Math.PI * 2;
+            const x = (i / 24 - 0.5) * 14;
+            const y = Math.sin(t + r * 1.4) * (1.2 + r * 0.45) + (r - 1) * 1.1;
+            const z = Math.cos(t * 1.2 + r) * 1.5 - 1.5;
+            pts.push(new THREE.Vector3(x, y, z));
+          }
+          const curve = new THREE.CatmullRomCurve3(pts);
+          const tubeGeo = new THREE.TubeGeometry(curve, 64, 0.045 + r * 0.012, 8, false);
+          const mesh = new THREE.Mesh(tubeGeo, ribbonMat);
+          ribbonGroup.add(mesh);
+        }
+        scene.add(ribbonGroup);
+
+        // Particules dorées flottantes
+        const particleCount = 120;
+        const positions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 16;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        const pMat = new THREE.PointsMaterial({
+          size: 0.24,
+          map: createGoldParticleSprite(),
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // Réaction douce à la souris et à l'inclinaison du téléphone
+        let targetX = 0, targetY = 0;
+        window.addEventListener("mousemove", function (e) {
+          targetX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+          targetY = -(e.clientY / window.innerHeight - 0.5) * 0.9;
+        }, { passive: true });
+
+        window.addEventListener("deviceorientation", function (e) {
+          if (e.gamma !== null && e.beta !== null) {
+            targetX = THREE.MathUtils.clamp(e.gamma / 45, -1, 1) * 1.1;
+            targetY = THREE.MathUtils.clamp((e.beta - 35) / 45, -1, 1) * 0.8;
+          }
+        }, { passive: true });
+
+        window.addEventListener("resize", function () {
+          const w = container.clientWidth;
+          const h = Math.max(container.clientHeight, 1);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+
+        const clock = new THREE.Clock();
+        function animateHero() {
+          requestAnimationFrame(animateHero);
+          const t = clock.getElapsedTime();
+          ribbonGroup.rotation.y += (targetX * 0.32 - ribbonGroup.rotation.y) * 0.05;
+          ribbonGroup.rotation.x += (targetY * 0.22 - ribbonGroup.rotation.x) * 0.05;
+          ribbonGroup.position.y = Math.sin(t * 0.7) * 0.22;
+
+          particles.rotation.y = t * 0.03 + targetX * 0.25;
+          particles.rotation.x = targetY * 0.18;
+          renderer.render(scene, camera);
+        }
+        animateHero();
+      }
+
+      // Génération d'un panorama de secours élégant si images/panorama.jpg est absent
+      function createFallbackPanoramaTexture() {
+        const c = document.createElement("canvas");
+        c.width = 2048;
+        c.height = 1024;
+        const ctx = c.getContext("2d");
+
+        // Ciel / plafond nocturne chaud et sol marbre noir
+        const bg = ctx.createLinearGradient(0, 0, 0, 1024);
+        bg.addColorStop(0, "#0b0907");
+        bg.addColorStop(0.48, "#1b150e");
+        bg.addColorStop(0.55, "#120f0b");
+        bg.addColorStop(1, "#070605");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 2048, 1024);
+
+        // Ligne d'horizon & plinthe dorée
+        ctx.fillStyle = "rgba(201, 162, 75, 0.22)";
+        ctx.fillRect(0, 580, 2048, 3);
+
+        // Arches & miroirs lumineux tout autour (360°)
+        for (let i = 0; i < 8; i++) {
+          const cx = 128 + i * 256;
+          const glow = ctx.createRadialGradient(cx, 440, 10, cx, 440, 150);
+          glow.addColorStop(0, "rgba(227, 196, 122, 0.28)");
+          glow.addColorStop(1, "rgba(201, 162, 75, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(cx - 140, 260, 280, 360);
+
+          ctx.strokeStyle = "rgba(201, 162, 75, 0.65)";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") {
+            ctx.roundRect(cx - 64, 300, 128, 240, [64, 64, 8, 8]);
+          } else {
+            ctx.rect(cx - 64, 300, 128, 240);
+          }
+          ctx.stroke();
+
+          // Fauteuil stylisé devant chaque miroir
+          ctx.fillStyle = "#1c1712";
+          ctx.strokeStyle = "rgba(201, 162, 75, 0.4)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") {
+            ctx.roundRect(cx - 40, 560, 80, 75, 16);
+          } else {
+            ctx.rect(cx - 40, 560, 80, 75);
+          }
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Suspension centrale dorée
+        ctx.fillStyle = "rgba(227, 196, 122, 0.2)";
+        ctx.beginPath();
+        ctx.arc(1024, 150, 90, 0, Math.PI * 2);
+        ctx.fill();
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function initPanorama360() {
+        const stage = document.getElementById("panoramaStage");
+        if (!stage || typeof THREE === "undefined") return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        } catch (err) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(72, stage.clientWidth / Math.max(stage.clientHeight, 1), 0.1, 1000);
+        camera.target = new THREE.Vector3(0, 0, 0);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(stage.clientWidth, stage.clientHeight);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        stage.appendChild(renderer.domElement);
+
+        const sphereGeo = new THREE.SphereGeometry(50, 48, 32);
+        sphereGeo.scale(-1, 1, 1);
+
+        const fallbackTex = createFallbackPanoramaTexture();
+        const sphereMat = new THREE.MeshBasicMaterial({ map: fallbackTex });
+        const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+        scene.add(sphere);
+
+        if (SALON_CONFIG.panoramaImage) {
+          const loader = new THREE.TextureLoader();
+          loader.load(
+            SALON_CONFIG.panoramaImage,
+            function (loadedTex) {
+              loadedTex.encoding = THREE.sRGBEncoding;
+              sphereMat.map = loadedTex;
+              sphereMat.needsUpdate = true;
+            },
+            undefined,
+            function () {
+              // Conserve le panorama architectural de secours en cas d'absence de fichier
+            }
+          );
+        }
+
+        let isDragging = false;
+        let autoRotate = !prefersReducedMotion;
+        let lon = 0, lat = 0;
+        let startX = 0, startY = 0, startLon = 0, startLat = 0;
+
+        stage.addEventListener("pointerdown", function (e) {
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startLon = lon;
+          startLat = lat;
+        });
+
+        window.addEventListener("pointermove", function (e) {
+          if (!isDragging) return;
+          lon = (startX - e.clientX) * 0.18 + startLon;
+          lat = THREE.MathUtils.clamp((e.clientY - startY) * 0.16 + startLat, -55, 55);
+        });
+
+        window.addEventListener("pointerup", function () {
+          isDragging = false;
+        });
+
+        const panoLeft = document.getElementById("panoLeft");
+        const panoRight = document.getElementById("panoRight");
+        const panoAuto = document.getElementById("panoAuto");
+
+        if (panoLeft) panoLeft.addEventListener("click", function () { lon -= 32; });
+        if (panoRight) panoRight.addEventListener("click", function () { lon += 32; });
+        if (panoAuto) {
+          panoAuto.textContent = autoRotate ? "Pause rotation" : "Reprendre rotation";
+          panoAuto.addEventListener("click", function () {
+            autoRotate = !autoRotate;
+            panoAuto.textContent = autoRotate ? "Pause rotation" : "Reprendre rotation";
+          });
+        }
+
+        window.addEventListener("resize", function () {
+          const w = stage.clientWidth;
+          const h = Math.max(stage.clientHeight, 1);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+
+        function renderPanorama() {
+          requestAnimationFrame(renderPanorama);
+          if (!isDragging && autoRotate) {
+            lon += 0.08;
+          }
+          const phi = THREE.MathUtils.degToRad(90 - lat);
+          const theta = THREE.MathUtils.degToRad(lon);
+          camera.target.x = 50 * Math.sin(phi) * Math.cos(theta);
+          camera.target.y = 50 * Math.cos(phi);
+          camera.target.z = 50 * Math.sin(phi) * Math.sin(theta);
+          camera.lookAt(camera.target);
+          renderer.render(scene, camera);
+        }
+        renderPanorama();
+      }
+
+      // Lancement différé de la 3D après affichage complet du texte
+      window.addEventListener("load", function () {
+        const start3D = function () {
+          initHero3D();
+          initPanorama360();
+        };
+        if ("requestIdleCallback" in window) {
+          requestIdleCallback(start3D, { timeout: 600 });
+        } else {
+          setTimeout(start3D, 80);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+```
